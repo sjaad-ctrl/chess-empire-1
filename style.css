@@ -283,3 +283,13 @@ footer h3 {
     padding: 28px 20px;
   }
 }
+
+.platform-icon {
+  font-size: 55px;
+  padding: 25px;
+  color: #e3bd76;
+}
+
+#platforms {
+  background: #0d0f11;
+}
