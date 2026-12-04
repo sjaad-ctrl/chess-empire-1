@@ -1,160 +1,152 @@
 
-const sections = {
-  lessons: {
-    title: "تعليم الشطرنج",
-    text: "ابدأ رحلتك من الأساسيات حتى تصل إلى فهم أعمق للعبة.",
-    items: [
-      "قواعد الشطرنج وحركة القطع",
-      "الكش مات والتعادل",
-      "التكتيكات والاستراتيجيات",
-      "النهايات وكيفية التعامل معها"
-    ]
-  },
+document.addEventListener("DOMContentLoaded", () => {
 
-  tournaments: {
-    title: "البطولات والمنافسة",
-    text: "تابع البطولات وشارك في فعاليات المجتمع.",
-    items: [
-      "إعلانات البطولات",
-      "أنظمة المنافسة",
-      "قواعد المشاركة",
-      "نتائج البطولات"
-    ]
-  },
+    // بيانات الأقسام
+    const sections = {
+        learning: {
+            title: "تعليم الشطرنج",
+            description: "مساحة لتعلم الشطرنج من الصفر وحتى المستويات المتقدمة، من خلال الدروس والشروحات والتدريبات العملية."
+        },
 
-  community: {
-    title: "مجتمع اللاعبين",
-    text: "تواصل مع لاعبين يشاركونك الاهتمام بالشطرنج.",
-    items: [
-      "النقاشات الشطرنجية",
-      "المباريات الودية",
-      "تبادل الخبرات",
-      "مشاركة الإنجازات"
-    ]
-  },
+        tournaments: {
+            title: "البطولات والمنافسة",
+            description: "تابع البطولات المحلية والعالمية، وشارك في منافسات Chess Empire وتحدى اللاعبين."
+        },
 
-  analysis: {
-    title: "تحليل المباريات",
-    text: "تعلم من مبارياتك وافهم أسباب قوة وضعف النقلات.",
-    items: [
-      "مراجعة النقلات",
-      "اكتشاف الأخطاء",
-      "تحليل الخطط",
-      "تحسين مستواك"
-    ]
-  },
+        community: {
+            title: "مجتمع اللاعبين",
+            description: "انضم إلى مجتمع يجمع محبي الشطرنج، وتبادل الخبرات والأفكار وناقش المباريات مع اللاعبين."
+        },
 
-  library: {
-    title: "المكتبة التعليمية",
-    text: "مصادر متنوعة لتوسيع معرفتك بالشطرنج.",
-    items: [
-      "مقالات تعليمية",
-      "تاريخ الشطرنج",
-      "سير أبطال اللعبة",
-      "مصادر ومراجع"
-    ]
-  },
+        analysis: {
+            title: "تحليل المباريات",
+            description: "تعرف على أخطائك ونقاط قوتك، وادرس النقلات والفرص التي ظهرت خلال مبارياتك."
+        },
 
-  openings: {
-    title: "الافتتاحيات",
-    text: "تعرف على أشهر افتتاحيات الشطرنج وأفكارها.",
-    items: [
-      "الافتتاحيات المفتوحة",
-      "الدفاعات الشهيرة",
-      "خطط الأبيض والأسود",
-      "أفكار وسط اللعب"
-    ]
-  }
-};
+        library: {
+            title: "المكتبة التعليمية",
+            description: "مجموعة من المصادر والكتب والشروحات التي تساعدك على تطوير مستواك وفهم أسرار اللعبة."
+        },
 
-const modal = document.getElementById("modal");
-const title = document.getElementById("modalTitle");
-const text = document.getElementById("modalText");
-const list = document.getElementById("modalList");
+        openings: {
+            title: "الافتتاحيات",
+            description: "اكتشف أشهر افتتاحيات الشطرنج، وتعلم أفكارها وخططها وكيفية التعامل مع مختلف الردود."
+        }
+    };
 
-document.querySelectorAll(".card").forEach(card => {
-  card.addEventListener("click", () => {
-    const data = sections[card.dataset.section];
+    // عناصر نافذة الأقسام
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const closeModal = document.getElementById("closeModal");
 
-    title.textContent = data.title;
-    text.textContent = data.text;
-    list.innerHTML = "";
+    // فتح القسم
+    document.querySelectorAll("[data-section]").forEach(card => {
+        card.addEventListener("click", () => {
+            const key = card.dataset.section;
+            const section = sections[key];
 
-    data.items.forEach(item => {
-      const li = document.createElement("li");
-      li.textContent = item;
-      list.appendChild(li);
+            if (!section || !modal) return;
+
+            modalTitle.textContent = section.title;
+            modalDescription.textContent = section.description;
+
+            modal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        });
     });
 
-    modal.classList.add("show");
-  });
-});
+    // إغلاق نافذة الأقسام
+    function hideModal() {
+        if (!modal) return;
+        modal.classList.remove("show");
+        document.body.style.overflow = "";
+    }
 
-document.getElementById("closeModal").onclick = () => {
-  modal.classList.remove("show");
-};
+    closeModal?.addEventListener("click", hideModal);
 
-modal.addEventListener("click", event => {
-  if (event.target === modal) {
-    modal.classList.remove("show");
-  }
-});
+    modal?.addEventListener("click", event => {
+        if (event.target === modal) hideModal();
+    });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    modal.classList.remove("show");
-  }
-});
+    // بيانات المنصات
+    const platforms = {
+        discord: {
+            title: "مجتمع Discord",
+            description: "انضم إلى سيرفر Chess Empire، وتواصل مع اللاعبين وشارك في النقاشات والفعاليات.",
+            link: "https://discord.gg/dMyAyAb6c",
+            button: "الانضمام إلى Discord"
+        },
 
-document.getElementById("menuBtn").onclick = () => {
-  document.getElementById("nav").classList.toggle("open");
-};
+        telegram: {
+            title: "قناة Telegram",
+            description: "تابع قناة Chess Empire للحصول على المنشورات والأخبار والمحتوى الخاص بالشطرنج.",
+            link: "https://t.me/ChessEmpire0",
+            button: "فتح قناة Telegram"
+        }
+    };
 
-document.querySelectorAll("nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("nav").classList.remove("open");
-  });
-});
+    const platformModal = document.getElementById("platformModal");
+    const platformTitle = document.getElementById("platformTitle");
+    const platformDescription = document.getElementById("platformDescription");
+    const platformLink = document.getElementById("platformLink");
+    const closePlatform = document.getElementById("closePlatform");
 
-const platformData = {
-  discord: {
-    title: "مجتمع Chess Empire على Discord",
-    text: "مساحة تجمع لاعبي الشطرنج للنقاش والمنافسة والبطولات والتواصل.",
-    link: "https://discord.gg/dMyAyAb6c",
-    button: "انضم إلى سيرفر Discord"
-  },
+    // فتح نافذة المنصة
+    document.querySelectorAll("[data-platform]").forEach(card => {
+        card.addEventListener("click", () => {
+            const key = card.dataset.platform;
+            const platform = platforms[key];
 
-  telegram: {
-    title: "قناة Chess Empire على Telegram",
-    text: "تابع أخبار الشطرنج والبطولات والتاريخ والافتتاحيات والمنشورات التعليمية.",
-    link: "https://t.me/ChessEmpire0",
-    button: "افتح قناة Telegram"
-  }
-};
+            if (!platform || !platformModal) return;
 
-const platformModal = document.getElementById("platformModal");
+            platformTitle.textContent = platform.title;
+            platformDescription.textContent = platform.description;
+            platformLink.textContent = platform.button;
+            platformLink.href = platform.link;
 
-document.querySelectorAll("[data-platform]").forEach(card => {
-  card.addEventListener("click", () => {
-    const data = platformData[card.dataset.platform];
+            platformModal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        });
+    });
 
-    document.getElementById("platformTitle").textContent = data.title;
-    document.getElementById("platformText").textContent = data.text;
+    // إغلاق نافذة المنصات
+    function hidePlatformModal() {
+        if (!platformModal) return;
+        platformModal.classList.remove("show");
+        document.body.style.overflow = "";
+    }
 
-    const link = document.getElementById("platformLink");
-    link.href = data.link;
-    link.textContent = data.button;
+    closePlatform?.addEventListener("click", hidePlatformModal);
 
-    platformModal.classList.add("show");
-  });
-});
+    platformModal?.addEventListener("click", event => {
+        if (event.target === platformModal) {
+            hidePlatformModal();
+        }
+    });
 
-document.getElementById("closePlatform").onclick = () => {
-  platformModal.classList.remove("show");
-};
+    // القائمة للموبايل
+    const menuToggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("nav");
 
-platformModal.addEventListener("click", event => {
-  if (event.target === platformModal) {
-    platformModal.classList.remove("show");
-  }
+    menuToggle?.addEventListener("click", () => {
+        nav?.classList.toggle("active");
+    });
+
+    // إغلاق القائمة بعد الضغط على رابط
+    nav?.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            nav.classList.remove("active");
+        });
+    });
+
+    // إغلاق النوافذ بزر Escape
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            hideModal();
+            hidePlatformModal();
+            nav?.classList.remove("active");
+        }
+    });
+
 });
