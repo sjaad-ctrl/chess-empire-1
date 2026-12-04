@@ -115,3 +115,46 @@ document.querySelectorAll("nav a").forEach(link => {
     document.getElementById("nav").classList.remove("open");
   });
 });
+
+const platformData = {
+  discord: {
+    title: "مجتمع Chess Empire على Discord",
+    text: "مساحة تجمع لاعبي الشطرنج للنقاش والمنافسة والبطولات والتواصل.",
+    link: "https://discord.gg/dMyAyAb6c",
+    button: "انضم إلى سيرفر Discord"
+  },
+
+  telegram: {
+    title: "قناة Chess Empire على Telegram",
+    text: "تابع أخبار الشطرنج والبطولات والتاريخ والافتتاحيات والمنشورات التعليمية.",
+    link: "https://t.me/ChessEmpire0",
+    button: "افتح قناة Telegram"
+  }
+};
+
+const platformModal = document.getElementById("platformModal");
+
+document.querySelectorAll("[data-platform]").forEach(card => {
+  card.addEventListener("click", () => {
+    const data = platformData[card.dataset.platform];
+
+    document.getElementById("platformTitle").textContent = data.title;
+    document.getElementById("platformText").textContent = data.text;
+
+    const link = document.getElementById("platformLink");
+    link.href = data.link;
+    link.textContent = data.button;
+
+    platformModal.classList.add("show");
+  });
+});
+
+document.getElementById("closePlatform").onclick = () => {
+  platformModal.classList.remove("show");
+};
+
+platformModal.addEventListener("click", event => {
+  if (event.target === platformModal) {
+    platformModal.classList.remove("show");
+  }
+});
