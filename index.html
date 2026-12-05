@@ -163,5 +163,18 @@
 </footer>
 
 <script src="script.js?v=4"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const community = document.getElementById("community");
+
+  if (community) community.remove();
+
+  document.querySelectorAll('nav a[href="#community"]').forEach(function(link) {
+    link.remove();
+  });
+});
+</script>
+
 </body>
 </html>
