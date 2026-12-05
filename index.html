@@ -9,41 +9,32 @@
   <meta name="description" content="Chess Empire مجتمع شطرنجي للتعلم والمنافسة وتطوير المهارات.">
   <link rel="stylesheet" href="style.css?v=4">
 </head>
-
 <body>
 
 <header class="header">
   <a class="logo" href="#home">♛ CHESS EMPIRE</a>
-
   <button id="menuBtn" class="menu-btn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-
   <nav id="nav">
     <a href="#home">الرئيسية</a>
     <a href="#about">من نحن</a>
     <a href="#sections">الأقسام</a>
     <a href="#platforms">منصاتنا</a>
-    <a href="#community">المجتمع</a>
     <a href="#contact">التواصل</a>
   </nav>
 </header>
 
 <main>
 
-  <!-- الرئيسية -->
   <section class="hero" id="home">
     <div class="hero-content">
       <span class="gold">THINK · PLAY · CONQUER</span>
       <h1>CHESS<br><span>EMPIRE</span></h1>
       <h2>إمبراطورية الشطرنج</h2>
-      <p>
-        مجتمع يجمع عشاق الشطرنج للتعلم والمنافسة
-        وتطوير المهارات وصناعة تجربة شطرنجية مميزة.
-      </p>
+      <p>مجتمع يجمع عشاق الشطرنج للتعلم والمنافسة وتطوير المهارات وصناعة تجربة شطرنجية مميزة.</p>
       <a class="main-btn" href="#sections">اكتشف الإمبراطورية</a>
     </div>
   </section>
 
-  <!-- من نحن -->
   <section class="content-section" id="about">
     <h2>عن الإمبراطورية</h2>
     <p class="description">
@@ -53,13 +44,11 @@
     </p>
   </section>
 
-  <!-- أقسام الشطرنج -->
   <section class="content-section" id="sections">
     <h2>أقسام الإمبراطورية</h2>
     <p class="description">استكشف أقسامنا التعليمية والتنافسية واضغط على أي بطاقة لمعرفة المزيد.</p>
 
     <div class="cards">
-
       <article class="card" data-section="lessons" tabindex="0" role="button">
         <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=800" alt="تعليم الشطرنج">
         <h3>تعليم الشطرنج</h3>
@@ -101,17 +90,14 @@
         <p>تعرف على أشهر افتتاحيات الشطرنج.</p>
         <span>استكشف القسم ←</span>
       </article>
-
     </div>
   </section>
 
-  <!-- المنصات -->
   <section class="content-section" id="platforms">
     <h2>منصات الإمبراطورية</h2>
     <p class="description">اختر منصتك المفضلة وانضم إلى مجتمع Chess Empire.</p>
 
     <div class="cards">
-
       <article class="card platform-card" data-platform="discord" tabindex="0" role="button">
         <div class="platform-logo discord-logo">
           <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -137,11 +123,9 @@
         <p>الأخبار والتحديثات والمحتوى الشطرنجي.</p>
         <span>اكتشف المنصة ←</span>
       </article>
-
     </div>
   </section>
 
-  <!-- نافذة تفاصيل الأقسام -->
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="close-btn" id="closeModal" aria-label="إغلاق">×</button>
@@ -152,31 +136,16 @@
     </div>
   </div>
 
-  <!-- نافذة تفاصيل المنصات -->
   <div class="modal" id="platformModal" aria-hidden="true">
     <div class="modal-box platform-modal-box" role="dialog" aria-modal="true" aria-labelledby="platformTitle">
       <button class="close-btn" id="closePlatform" aria-label="إغلاق">×</button>
-
       <div id="platformIcon" class="modal-platform-icon"></div>
       <h2 id="platformTitle"></h2>
       <p id="platformText"></p>
-
-      <a id="platformLink" class="main-btn" href="#" target="_blank" rel="noopener">
-        فتح المنصة
-      </a>
+      <a id="platformLink" class="main-btn" href="#" target="_blank" rel="noopener">فتح المنصة</a>
     </div>
   </div>
 
-  <!-- المجتمع -->
-  <section class="content-section" id="community">
-    <h2>انضم إلى مجتمعنا</h2>
-    <p class="description">كن جزءاً من Chess Empire وشاركنا رحلتنا في عالم الشطرنج.</p>
-
-    <a class="main-btn" href="https://discord.gg/dMyAyAb6c" target="_blank" rel="noopener">Discord</a>
-    <a class="main-btn" href="https://t.me/ChessEmpire0" target="_blank" rel="noopener">Telegram</a>
-  </section>
-
-  <!-- التواصل -->
   <section class="content-section" id="contact">
     <h2>تواصل معنا</h2>
     <p class="description">للاستفسارات والمقترحات والتعاون.</p>
