@@ -413,3 +413,20 @@ footer p {
         font-size: 27px;
     }
 }
+.platform-card {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.platform-card svg {
+    display: block;
+    margin: 15px auto;
+    transition: transform 0.3s ease;
+}
+
+.platform-card:hover svg {
+    transform: scale(1.1);
+}
