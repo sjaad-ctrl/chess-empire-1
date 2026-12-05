@@ -1,201 +1,137 @@
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    // الأقسام ومعلوماتها
+document.addEventListener("DOMContentLoaded", () => {
     const sections = {
         lessons: {
             title: "تعليم الشطرنج",
-            text: "تعلم الشطرنج من البداية وحتى المستويات المتقدمة، وطوّر مهاراتك خطوة بخطوة.",
-            list: [
-                "قواعد الشطرنج الأساسية",
-                "التكتيكات والاستراتيجيات",
-                "النهايات وخطط اللعب"
-            ]
+            text: "تعلم الشطرنج من البداية وحتى المستويات المتقدمة.",
+            list: ["القواعد الأساسية", "التكتيكات والاستراتيجيات", "النهايات وخطط اللعب"]
         },
-
         tournaments: {
             title: "البطولات والمنافسة",
-            text: "تابع عالم البطولات وشارك في منافسات مجتمع Chess Empire.",
-            list: [
-                "البطولات العالمية",
-                "منافسات المجتمع",
-                "تحديات اللاعبين"
-            ]
+            text: "تابع البطولات وشارك في منافسات Chess Empire.",
+            list: ["البطولات العالمية", "منافسات المجتمع", "تحديات اللاعبين"]
         },
-
         community: {
             title: "مجتمع اللاعبين",
-            text: "مجتمع يجمع محبي الشطرنج لتبادل الخبرات والتواصل وتطوير المستوى.",
-            list: [
-                "النقاشات الشطرنجية",
-                "التحديات بين الأعضاء",
-                "التواصل وتبادل الخبرات"
-            ]
+            text: "تواصل مع اللاعبين وتبادل الخبرات.",
+            list: ["النقاشات الشطرنجية", "التحديات", "تبادل الخبرات"]
         },
-
         analysis: {
             title: "تحليل المباريات",
-            text: "اكتشف أخطاءك وتعلم كيف تحسن قراراتك أثناء اللعب.",
-            list: [
-                "تحليل النقلات",
-                "اكتشاف الأخطاء",
-                "دراسة الخطط والفرص"
-            ]
+            text: "اكتشف أخطاءك وطوّر قراراتك أثناء اللعب.",
+            list: ["تحليل النقلات", "اكتشاف الأخطاء", "دراسة الخطط"]
         },
-
         library: {
             title: "المكتبة التعليمية",
-            text: "مكتبة تحتوي على مصادر تعليمية تساعدك على تطوير فهمك للشطرنج.",
-            list: [
-                "مقالات تعليمية",
-                "كتب ومراجع شطرنجية",
-                "شروحات ودروس"
-            ]
+            text: "مصادر تساعدك على تطوير فهمك للشطرنج.",
+            list: ["مقالات تعليمية", "كتب ومراجع", "شروحات ودروس"]
         },
-
         openings: {
             title: "الافتتاحيات",
-            text: "تعرف على الافتتاحيات المشهورة وأفكارها وخططها الأساسية.",
-            list: [
-                "الافتتاحيات المفتوحة",
-                "الافتتاحيات المغلقة",
-                "خطط الافتتاح وأفكاره"
-            ]
+            text: "تعرف على أشهر افتتاحيات الشطرنج.",
+            list: ["الافتتاحيات المفتوحة", "الافتتاحيات المغلقة", "خطط الافتتاح"]
         }
     };
 
-    // عناصر نافذة الأقسام
-    const modal = document.getElementById("modal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalText = document.getElementById("modalText");
-    const modalList = document.getElementById("modalList");
-    const closeModal = document.getElementById("closeModal");
-
-    // فتح الأقسام
-    document.querySelectorAll("[data-section]").forEach(card => {
-        card.addEventListener("click", function () {
-
-            const key = this.dataset.section;
-            const data = sections[key];
-
-            if (!data || !modal) return;
-
-            modalTitle.textContent = data.title;
-            modalText.textContent = data.text;
-
-            modalList.replaceChildren();
-
-            data.list.forEach(item => {
-                const li = document.createElement("li");
-                li.textContent = item;
-                modalList.appendChild(li);
-            });
-
-            modal.classList.add("show");
-            document.body.style.overflow = "hidden";
-        });
-    });
-
-    // إغلاق نافذة الأقسام
-    function closeSectionModal() {
-        modal?.classList.remove("show");
-        document.body.style.overflow = "";
-    }
-
-    closeModal?.addEventListener("click", closeSectionModal);
-
-    modal?.addEventListener("click", function (event) {
-        if (event.target === modal) {
-            closeSectionModal();
-        }
-    });
-
-    // المنصات
     const platforms = {
         discord: {
             title: "مجتمع Chess Empire على Discord",
-            text: "انضم إلى مجتمعنا على Discord، وتواصل مع اللاعبين وشارك في النقاشات والبطولات.",
+            text: "انضم إلى مجتمعنا وشارك في النقاشات والبطولات.",
             link: "https://discord.gg/dMyAyAb6c",
             button: "الانضمام إلى Discord"
         },
-
         telegram: {
             title: "قناة Chess Empire على Telegram",
-            text: "تابع قناة الإمبراطورية للحصول على الأخبار والتحديثات والمنشورات الشطرنجية.",
+            text: "تابع الأخبار والتحديثات والمنشورات الشطرنجية.",
             link: "https://t.me/ChessEmpire0",
             button: "فتح قناة Telegram"
         }
     };
 
+    const modal = document.getElementById("modal");
     const platformModal = document.getElementById("platformModal");
-    const platformTitle = document.getElementById("platformTitle");
-    const platformText = document.getElementById("platformText");
-    const platformLink = document.getElementById("platformLink");
-    const closePlatform = document.getElementById("closePlatform");
+    const nav = document.getElementById("nav");
+    const menuBtn = document.getElementById("menuBtn");
 
-    // فتح المنصات
-    document.querySelectorAll("[data-platform]").forEach(card => {
-        card.addEventListener("click", function () {
-
-            const key = this.dataset.platform;
-            const data = platforms[key];
-
-            if (!data || !platformModal) return;
-
-            platformTitle.textContent = data.title;
-            platformText.textContent = data.text;
-            platformLink.textContent = data.button;
-            platformLink.href = data.link;
-
-            platformModal.classList.add("show");
-            document.body.style.overflow = "hidden";
-        });
-    });
-
-    // إغلاق نافذة المنصات
-    function closePlatformModal() {
+    function closeAll() {
+        modal?.classList.remove("show");
         platformModal?.classList.remove("show");
+        nav?.classList.remove("active");
         document.body.style.overflow = "";
+        menuBtn?.setAttribute("aria-expanded", "false");
     }
 
-    closePlatform?.addEventListener("click", closePlatformModal);
+    // التعامل مع البطاقات بنظام موحد
+    document.addEventListener("click", (event) => {
+        const sectionCard = event.target.closest("[data-section]");
+        const platformCard = event.target.closest("[data-platform]");
 
-    platformModal?.addEventListener("click", function (event) {
-        if (event.target === platformModal) {
-            closePlatformModal();
+        if (sectionCard) {
+            const data = sections[sectionCard.dataset.section];
+            if (!data || !modal) return;
+
+            document.getElementById("modalTitle").textContent = data.title;
+            document.getElementById("modalText").textContent = data.text;
+
+            const list = document.getElementById("modalList");
+            list.replaceChildren();
+
+            data.list.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+
+            closeAll();
+            modal.classList.add("show");
+            document.body.style.overflow = "hidden";
+            return;
         }
-    });
 
-    // قائمة الهاتف
-    const menuBtn = document.getElementById("menuBtn");
-    const nav = document.getElementById("nav");
+        if (platformCard) {
+            const data = platforms[platformCard.dataset.platform];
+            if (!data || !platformModal) return;
 
-    menuBtn?.addEventListener("click", function () {
-        nav?.classList.toggle("active");
+            document.getElementById("platformTitle").textContent = data.title;
+            document.getElementById("platformText").textContent = data.text;
 
-        const isOpen = nav?.classList.contains("active");
-        menuBtn.setAttribute(
-            "aria-expanded",
-            String(Boolean(isOpen))
-        );
-    });
+            const link = document.getElementById("platformLink");
+            link.textContent = data.button;
+            link.href = data.link;
 
-    // إغلاق القائمة عند اختيار رابط
-    nav?.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", function () {
-            nav.classList.remove("active");
-            menuBtn?.setAttribute("aria-expanded", "false");
-        });
-    });
+            closeAll();
+            platformModal.classList.add("show");
+            document.body.style.overflow = "hidden";
+            return;
+        }
 
-    // إغلاق النوافذ بزر Escape
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            closeSectionModal();
-            closePlatformModal();
+        if (event.target.closest("#closeModal") ||
+            event.target.closest("#closePlatform")) {
+            closeAll();
+            return;
+        }
+
+        if (event.target === modal || event.target === platformModal) {
+            closeAll();
+            return;
+        }
+
+        if (event.target.closest("#menuBtn")) {
+            nav?.classList.toggle("active");
+            menuBtn?.setAttribute(
+                "aria-expanded",
+                String(nav?.classList.contains("active"))
+            );
+            return;
+        }
+
+        if (event.target.closest("#nav a")) {
             nav?.classList.remove("active");
             menuBtn?.setAttribute("aria-expanded", "false");
         }
     });
 
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeAll();
+    });
 });
